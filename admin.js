@@ -21,8 +21,7 @@ const viewDefinitions={
   ]},
   journal_posts:{title:"Journal",permission:"journal",sort:"entry_date.desc,created_at.desc",fields:[
     {key:"entry_date",label:"Post date",type:"date",required:true},{key:"category",label:"Category",type:"text",required:true},{key:"title",label:"Title",type:"text",required:true},{key:"body",label:"Post",type:"textarea",required:true},{key:"is_published",label:"Visible on public site",type:"checkbox"}
-  ]}
-  ,
+  ]},
   known_issues:{title:"Known issues",permission:"known_issues",sort:"sort_order.asc,updated_at.desc",fields:[
     {key:"entry_date",label:"Date reported",type:"date",required:true},{key:"category",label:"Category",type:"text",required:true},{key:"title",label:"Issue title",type:"text",required:true},{key:"description",label:"Details",type:"textarea",required:true},{key:"status",label:"Status",type:"select",options:[["reported","Reported"],["investigating","Investigating"],["identified","Identified"],["in_progress","In progress"],["monitoring","Monitoring"],["resolved","Resolved"]]},{key:"sort_order",label:"Display order",type:"number"},{key:"is_published",label:"Visible on public site",type:"checkbox"}
   ]}
