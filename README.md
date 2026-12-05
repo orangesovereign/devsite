@@ -34,12 +34,17 @@ Only a public publishable key (or legacy anon key) belongs in this file. Never a
 6. Commit and push the project to `main`. GitHub Pages publishes the public dashboard and `admin.html` staff workspace.
 7. The owner can invite staff accounts in Supabase Authentication, then open **Staff permissions** in `admin.html` to add each account's user UUID, display name, role, and section permissions. Admins can edit all content; editors can receive separate permissions for roadmap, daily reports, journal, and status/announcements. Only the owner can manage staff access.
 
+## Known Issues setup
+
+The public issue board and staff editor require one additive database migration. Open `supabase-known-issues-migration.sql` in the repository, copy its contents into the Supabase SQL Editor, and run it once. This creates the new table, public read policy, and staff write policy without changing existing content. Existing owners and admins can manage issues immediately; the owner can grant the Known issues permission to editors in Staff permissions.
+
 ## What staff can edit
 
 - **Status & announcements:** server status, status badge and description, ticker message, notice board, and next work item.
 - **Roadmap:** add, edit, reorder, publish, and delete roadmap items with completion percentages.
 - **Daily reports:** publish fixes and daily development notes, or save drafts.
 - **Journal:** create, edit, publish, unpublish, and remove posts.
+- **Known issues:** track reports through reported, investigating, in progress, monitoring, and resolved states; choose what appears publicly.
 - **Staff permissions:** owner-only role and per-section access controls for existing Supabase Auth users.
 
 Edits publish directly to the public site after saving; visitors see the latest data when they refresh. The sample rows seeded by the SQL file are starter content and should be reviewed before launch.
