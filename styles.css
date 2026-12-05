@@ -154,3 +154,20 @@ body{background:#14120f;color:var(--ink)}
   .top-nav a{font-size:12px}.staff-link{font-size:11px}.ticker strong{font-size:10px}
   .preview-banner{font-size:10px}.footer>span,.footer>a:last-child{font-size:9px}
 }
+.known-issues-section{background:#171512;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.known-issue-summary{font:10px var(--mono);letter-spacing:.1em;color:#d0ad70;white-space:nowrap}
+.known-issues-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.known-issue-card{padding:22px;background:#231e1a;border:1px solid #514031;box-shadow:inset 0 1px #ffffff08}
+.known-issue-card-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.known-issue-status{display:inline-flex;padding:5px 8px;background:#493824;color:#e1c58f;font:9px var(--mono);letter-spacing:.08em}
+.known-issue-status.in_progress,.known-issue-status.in-progress{background:#493824;color:#e1c58f}
+.known-issue-status.reported{background:#332f2a;color:#d2c6b5}
+.known-issue-status.monitoring{background:#30392c;color:#c3d0a9}
+.known-issue-status.resolved{background:#30392c;color:#c3d0a9}
+.known-issue-category{font:10px var(--mono);letter-spacing:.1em;color:#b7a88f;text-align:right}
+.known-issue-card h3{font:600 20px/1.25 var(--serif);color:#eee2cd;margin:18px 0 8px}
+.known-issue-card p{font-size:12px;line-height:1.65;color:#c0b5a4;margin:0}
+.known-issue-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #4b3b2e;padding-top:12px;margin-top:18px;font:10px var(--mono);color:#a99b86}
+.known-issue-foot time{color:#d6c7ad}
+.known-issues-empty{grid-column:1/-1;margin:0;padding:24px;background:#211c18;border:1px solid #514031;color:#c6b9a7;font-size:13px}
+@media(max-width:680px){.known-issues-list{grid-template-columns:1fr}.known-issue-summary{font-size:9px}.known-issue-card{padding:19px}.known-issue-card h3{font-size:19px}}
