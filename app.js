@@ -75,7 +75,7 @@ function renderKnownIssues(items,unavailable=false){
     return `<article class="known-issue-card">
       <div class="known-issue-card-top"><span class="known-issue-status ${escapeHTML(item.status)}">${escapeHTML(status)}</span><span class="known-issue-category">${escapeHTML(item.category||"GENERAL")}</span></div>
       <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>
-      <div class="known-issue-foot"><span>Last updated</span><time>${escapeHTML(formatDate(item.updated_at||item.entry_date))}</time></div>
+      <div class="known-issue-foot"><span>Last updated</span><time>${escapeHTML(formatDate(String(item.updated_at||item.entry_date||"").slice(0,10)))}</time></div>
     </article>`;
   }).join("");
 }
