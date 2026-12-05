@@ -7,7 +7,7 @@ create table if not exists public.staff_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null default 'County Staff',
   role text not null default 'editor' check (role in ('owner','admin','editor')),
-  permissions jsonb not null default '{"roadmap":false,"field_notes":false,"journal":false,"settings":false}'::jsonb,
+  permissions jsonb not null default '{"roadmap":false,"field_notes":false,"journal":false,"known_issues":false,"settings":false}'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -67,6 +67,20 @@ create table if not exists public.journal_posts (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.known_issues (
+  id uuid primary key default gen_random_uuid(),
+  entry_date date not null default current_date,
+  category text not null default 'GENERAL',
+  title text not null,
+  description text not null,
+  status text not null default 'reported' check (status in ('reported','investigating','identified','in_progress','monitoring','resolved')),
+  sort_order integer not null default 0,
+  is_published boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists known_issues_public_order_idx on public.known_issues(is_published,sort_order,updated_at desc);
 create index if not exists roadmap_items_sort_order_idx on public.roadmap_items(sort_order, created_at);
 create index if not exists field_notes_published_date_idx on public.field_notes(is_published, entry_date desc);
 create index if not exists journal_posts_published_date_idx on public.journal_posts(is_published, entry_date desc);
@@ -100,6 +114,7 @@ alter table public.site_settings enable row level security;
 alter table public.roadmap_items enable row level security;
 alter table public.field_notes enable row level security;
 alter table public.journal_posts enable row level security;
+alter table public.known_issues enable row level security;
 
 drop policy if exists "staff can read own profile" on public.staff_profiles;
 create policy "staff can read own profile" on public.staff_profiles for select to authenticated
@@ -125,6 +140,13 @@ create policy "public reads published field notes" on public.field_notes for sel
 drop policy if exists "authorized staff manages field notes" on public.field_notes;
 create policy "authorized staff manages field notes" on public.field_notes for all to authenticated
 using (public.has_staff_permission('field_notes')) with check (public.has_staff_permission('field_notes'));
+
+drop policy if exists "public reads published known issues" on public.known_issues;
+create policy "public reads published known issues" on public.known_issues for select to anon, authenticated
+using (is_published or public.has_staff_permission('known_issues'));
+drop policy if exists "authorized staff manages known issues" on public.known_issues;
+create policy "authorized staff manages known issues" on public.known_issues for all to authenticated
+using (public.has_staff_permission('known_issues')) with check (public.has_staff_permission('known_issues'));
 
 drop policy if exists "public reads published journal" on public.journal_posts;
 create policy "public reads published journal" on public.journal_posts for select to anon, authenticated using (is_published or public.has_staff_permission('journal'));
@@ -163,7 +185,8 @@ begin
 end $$;
  grant select on public.site_settings, public.roadmap_items, public.field_notes, public.journal_posts to anon, authenticated;
 grant update on public.site_settings to authenticated;
-grant insert, update, delete on public.roadmap_items, public.field_notes, public.journal_posts to authenticated;
+grant insert, update, delete on public.roadmap_items, public.field_notes, public.journal_posts, public.known_issues to authenticated;
+grant select on public.known_issues to anon, authenticated;
 grant select, insert, update, delete on public.staff_profiles to authenticated;
 grant execute on function public.has_staff_permission(text), public.is_county_owner() to authenticated;
 
