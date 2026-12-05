@@ -22,8 +22,12 @@ const viewDefinitions={
   journal_posts:{title:"Journal",permission:"journal",sort:"entry_date.desc,created_at.desc",fields:[
     {key:"entry_date",label:"Post date",type:"date",required:true},{key:"category",label:"Category",type:"text",required:true},{key:"title",label:"Title",type:"text",required:true},{key:"body",label:"Post",type:"textarea",required:true},{key:"is_published",label:"Visible on public site",type:"checkbox"}
   ]}
+  ,
+  known_issues:{title:"Known issues",permission:"known_issues",sort:"sort_order.asc,updated_at.desc",fields:[
+    {key:"entry_date",label:"Date reported",type:"date",required:true},{key:"category",label:"Category",type:"text",required:true},{key:"title",label:"Issue title",type:"text",required:true},{key:"description",label:"Details",type:"textarea",required:true},{key:"status",label:"Status",type:"select",options:[["reported","Reported"],["investigating","Investigating"],["identified","Identified"],["in_progress","In progress"],["monitoring","Monitoring"],["resolved","Resolved"]]},{key:"sort_order",label:"Display order",type:"number"},{key:"is_published",label:"Visible on public site",type:"checkbox"}
+  ]}
 };
-const permissionLabels={roadmap:"Roadmap",field_notes:"Daily reports",journal:"Journal",settings:"Status & announcements"};
+const permissionLabels={roadmap:"Roadmap",field_notes:"Daily reports",journal:"Journal",known_issues:"Known issues",settings:"Status & announcements"};
 const can=(permission)=>profile&&(profile.role==="owner"||profile.role==="admin"||Boolean(profile.permissions?.[permission]));
 const token=()=>session?.access_token;
 
@@ -71,7 +75,7 @@ async function openView(view){
   activeView=view;buildTabs();hidePanels();setMessage("");
   if(view==="settings"){const panel=document.querySelector("#settings-panel");panel.hidden=false;await renderSettings(panel);}
   else if(view==="staff_profiles"){const panel=document.querySelector("#staff-panel");panel.hidden=false;await renderStaff(panel);}
-  else{const target=document.querySelector(view==="roadmap_items"?"#roadmap-panel":view==="field_notes"?"#field-notes-panel":"#journal-panel");target.hidden=false;await renderManager(target,view);}
+  else{const target=document.querySelector(view==="roadmap_items"?"#roadmap-panel":view==="field_notes"?"#field-notes-panel":view==="known_issues"?"#known-issues-panel":"#journal-panel");target.hidden=false;await renderManager(target,view);}
 }
 
 const settingsFields=[
@@ -123,7 +127,7 @@ async function reloadRecords(table){
 function resetRecordForm(table){
   const form=document.querySelector("#record-form");form.reset();form.elements.id.value="";
   form.querySelectorAll('input[type="checkbox"]').forEach(el=>el.checked=true);
-  if(form.elements.status)form.elements.status.value="planned";
+  if(form.elements.status)form.elements.status.value=form.elements.status.querySelector('option[value="planned"]')?"planned":form.elements.status.options[0]?.value||"";
   if(form.elements.kind)form.elements.kind.value="note";
   if(form.elements.entry_date)form.elements.entry_date.value=new Date().toISOString().slice(0,10);
   document.querySelector("#record-form-heading").textContent="New entry";document.querySelector("#delete-record").hidden=true;
