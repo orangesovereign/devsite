@@ -141,9 +141,16 @@ body{background:#14120f;color:var(--ink)}
   .footer>span,.footer>a:last-child{font-size:8px}
 }
 
+
 /* Second readability pass: one more small step up for supporting text. */
-.top-nav a,.staff-link,.ticker,.ticker strong,.status-card p,.progress-head span,.inline-arrow,.section-heading p,.filter-button,.filter-menu button,.roadmap-card p,.roadmap-note p,.log-content p,.announcement-panel p,.button-outline,.journal-card p,.journal-card a,.staff-note p,.staff-note .button,.preview-banner,.article-dialog p{font-size:calc(1em + 1px)}
-.card-label,.status-foot,.demo-tag,.as-of,.category,.roadmap-status,.roadmap-meter strong,.log-time,.log-content .log-category,.log-pill,.announcement-panel .eyebrow,.notice-date span,.notice-tag,.notice-signoff,.journal-meta,.staff-note .eyebrow,.footer>span,.footer>a:last-child{font-size:calc(1em + 1px)}
+.top-nav a{font-size:14px}.staff-link{font-size:13px}.ticker,.ticker strong{font-size:12px}
+.status-card p,.roadmap-card p,.announcement-panel p,.journal-card p,.staff-note p,.log-content p{font-size:11px}
+.progress-head span,.inline-arrow,.filter-button,.filter-menu button,.roadmap-note p,.button-outline,.journal-card a,.staff-note .button{font-size:12px}
+.section-heading p{font-size:13px}.preview-banner{font-size:11px}.article-dialog p{font-size:17px}
+.card-label{font-size:10px}.status-foot,.demo-tag,.log-category,.log-pill,.roadmap-status,.notice-tag,.notice-signoff,.staff-note .eyebrow{font-size:9px}
+.as-of,.category,.log-time,.notice-date span,.journal-meta{font-size:10px}.roadmap-meter strong{font-size:11px}
+.footer>span,.footer>a:last-child{font-size:10px}
 @media(max-width:680px){
-  .top-nav a,.staff-link,.ticker strong,.preview-banner,.footer>span,.footer>a:last-child{font-size:calc(1em + 1px)}
+  .top-nav a{font-size:12px}.staff-link{font-size:11px}.ticker strong{font-size:10px}
+  .preview-banner{font-size:10px}.footer>span,.footer>a:last-child{font-size:9px}
 }
