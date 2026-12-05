@@ -25,11 +25,11 @@ set display_name = excluded.display_name,
 ```js
 window.SOVEREIGN_SUPABASE = {
   url: "https://YOUR_PROJECT.supabase.co",
-  anonKey: "YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY"
+  publicKey: "YOUR_SB_PUBLISHABLE_KEY_OR_LEGACY_ANON_KEY"
 };
 ```
 
-Only the public anon/publishable key belongs in this file. Never add the `service_role` key to the repository or browser code.
+Only a public publishable key (or legacy anon key) belongs in this file. Never add a secret or `service_role` key to the repository or browser code.
 
 6. Commit and push the project to `main`. GitHub Pages publishes the public dashboard and `admin.html` staff workspace.
 7. The owner can invite staff accounts in Supabase Authentication, then open **Staff permissions** in `admin.html` to add each account's user UUID, display name, role, and section permissions. Admins can edit all content; editors can receive separate permissions for roadmap, daily reports, journal, and status/announcements. Only the owner can manage staff access.

@@ -1,8 +1,8 @@
 const config = window.SOVEREIGN_SUPABASE || {};
 export const supabaseUrl = (config.url || "").replace(/\/$/, "");
-export const anonKey = config.anonKey || "";
-export const isSupabaseConfigured = Boolean(supabaseUrl && anonKey);
-export const configuredMessage = "Supabase is not configured yet. Add the project URL and anon key in supabase-config.js.";
+export const publicKey = config.publicKey || config.publishableKey || config.anonKey || "";
+export const isSupabaseConfigured = Boolean(supabaseUrl && publicKey);
+export const configuredMessage = "Supabase is not configured yet. Add the project URL and public key in supabase-config.js.";
 
 export function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
@@ -11,14 +11,12 @@ export function escapeHTML(value = "") {
 export async function request(tableOrPath, {method="GET", query="", body, token, prefer} = {}) {
   if (!isSupabaseConfigured) throw new Error(configuredMessage);
   const path = tableOrPath.startsWith("/") ? tableOrPath : `/rest/v1/${tableOrPath}`;
+  const headers = {apikey: publicKey, "Content-Type": "application/json"};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  else if (!publicKey.startsWith("sb_publishable_")) headers.Authorization = `Bearer ${publicKey}`;
+  if (prefer) headers.Prefer = prefer;
   const response = await fetch(`${supabaseUrl}${path}${query ? `?${query}` : ""}`, {
-    method,
-    headers: {
-      apikey: anonKey,
-      Authorization: `Bearer ${token || anonKey}`,
-      "Content-Type": "application/json",
-      ...(prefer ? {Prefer: prefer} : {})
-    },
+    method, headers,
     ...(body === undefined ? {} : {body: JSON.stringify(body)})
   });
   const text = await response.text();
@@ -30,13 +28,10 @@ export async function request(tableOrPath, {method="GET", query="", body, token,
 
 export async function authRequest(path, {method="POST", body, token} = {}) {
   if (!isSupabaseConfigured) throw new Error(configuredMessage);
+  const headers = {apikey: publicKey, "Content-Type": "application/json"};
+  if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(`${supabaseUrl}/auth/v1${path}`, {
-    method,
-    headers: {
-      apikey: anonKey,
-      "Content-Type": "application/json",
-      ...(token ? {Authorization: `Bearer ${token}`} : {})
-    },
+    method, headers,
     ...(body === undefined ? {} : {body: JSON.stringify(body)})
   });
   const text = await response.text();

@@ -1,7 +1,7 @@
-/* Public Supabase project settings. The anon key is designed for browser use.
-   Never put a service_role key here. Replace these values after creating the project. */
+/* Public Supabase project settings. This key is designed for browser use and is protected by RLS.
+   Never put a secret or service_role key here. */
 window.SOVEREIGN_SUPABASE = {
   url: "",
-  anonKey: ""
+  publicKey: ""
 };
 
