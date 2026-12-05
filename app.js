@@ -26,6 +26,12 @@ const roadmapGrid=document.querySelector("#roadmap-grid");
 const fieldLog=document.querySelector("#daily-log");
 const journalGrid=document.querySelector("#journal-grid");
 const banner=document.querySelector(".preview-banner");
+const articleDialog=document.querySelector("#article-dialog");
+const dialogMeta=document.querySelector("#article-dialog-meta");
+const dialogTitle=document.querySelector("#article-dialog-title");
+const dialogBody=document.querySelector("#article-dialog-body");
+let journalItems=sampleJournal;
+let announcement={title:document.querySelector("#announcement-title").textContent.trim(),body:document.querySelector("#announcement-body").textContent.trim(),date:""};
 
 function formatDate(value){
   if(!value)return "";
@@ -45,7 +51,8 @@ function renderFieldNotes(items){
   fieldLog.innerHTML=items.map(note=>`<article class="log-item"><time class="log-time">${formatDate(note.entry_date)}</time><div class="log-content"><span class="log-category">${escapeHTML(note.category)}</span><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.body)}</p></div><span class="log-pill ${escapeHTML(note.kind||"")}">${escapeHTML(note.tag||"POSTED")}</span></article>`).join("");
 }
 function renderJournal(items){
-  journalGrid.innerHTML=items.map(post=>`<article class="journal-card"><span class="journal-meta">${escapeHTML(formatJournalDate(post.entry_date,post.category))}</span><h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.body)}</p><a href="#field-notes">Read entry <span aria-hidden="true">?</span></a></article>`).join("");
+  journalItems=items;
+  journalGrid.innerHTML=items.map((post,index)=>`<article class="journal-card"><span class="journal-meta">${escapeHTML(formatJournalDate(post.entry_date,post.category))}</span><h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.body)}</p><a href="#journal" data-journal-index="${index}">Read entry <span aria-hidden="true">?</span></a></article>`).join("");
 }
 function applySettings(settings){
   if(!settings)return;
@@ -60,10 +67,30 @@ function applySettings(settings){
   set("#next-item-description",settings.next_item_description);
   set("#announcement-title",settings.announcement_title);
   set("#announcement-body",settings.announcement_body);
+  announcement={title:settings.announcement_title||announcement.title,body:settings.announcement_body||announcement.body,date:settings.announcement_date||""};
   const dateNode=document.querySelector("#announcement-date");
   if(dateNode&&settings.announcement_date){const d=new Date(`${settings.announcement_date}T12:00:00`);dateNode.innerHTML=`${d.toLocaleDateString("en-US",{day:"2-digit"})} <span>${d.toLocaleDateString("en-US",{month:"short"}).toUpperCase()}<br>${d.getFullYear()}</span>`;}
 }
 
+function openArticle({title,body,meta}){
+  dialogMeta.textContent=meta||"SOVEREIGN COUNTY JOURNAL";
+  dialogTitle.textContent=title||"County update";
+  dialogBody.textContent=body||"No additional details were included with this update.";
+  articleDialog.showModal();
+}
+document.querySelector("[data-open-announcement]").addEventListener("click",event=>{
+  event.preventDefault();
+  openArticle({title:announcement.title,body:announcement.body,meta:announcement.date?formatJournalDate(announcement.date,"STAFF ANNOUNCEMENT"):"STAFF ANNOUNCEMENT"});
+});
+journalGrid.addEventListener("click",event=>{
+  const link=event.target.closest("a[data-journal-index]");
+  if(!link)return;
+  event.preventDefault();
+  const post=journalItems[Number(link.dataset.journalIndex)];
+  if(post)openArticle({title:post.title,body:post.body,meta:formatJournalDate(post.entry_date,post.category)});
+});
+articleDialog.querySelector(".article-dialog-close").addEventListener("click",()=>articleDialog.close());
+articleDialog.addEventListener("click",event=>{if(event.target===articleDialog)articleDialog.close();});
 let roadmapItems=sampleRoadmap;
 function initFilter(){
   const filterButton=document.querySelector("#roadmap-filter");
