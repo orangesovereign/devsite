@@ -86,3 +86,57 @@ body{background:#14120f;color:var(--ink)}
 
 
 .article-dialog{width:min(660px,calc(100% - 32px));max-width:none;max-height:min(80vh,760px);padding:0;border:1px solid #8a704a;background:#1b1814;color:#e8decd;box-shadow:0 24px 90px #000b}.article-dialog::backdrop{background:#090807c9;backdrop-filter:blur(3px)}.article-dialog-card{position:relative;padding:42px clamp(24px,6vw,58px) 50px}.article-dialog-close{position:absolute;right:18px;top:15px;width:36px;height:36px;border:1px solid #5b4934;background:#24201b;color:#e8decd;font-size:26px;line-height:1;cursor:pointer}.article-dialog-close:hover{background:#38282a}.article-dialog .eyebrow{color:#c6b89f;padding-right:44px}.article-dialog h2{font:600 clamp(30px,5vw,43px)/1.1 var(--serif);color:#eee2cd;margin:24px 0 20px}.article-dialog-rule{height:1px;width:54px;background:var(--brass);margin:0 0 22px}.article-dialog p{font-size:15px;line-height:1.8;color:#d1c5b2;white-space:pre-wrap;margin:0}
+
+
+/* Readability pass: slightly larger supporting copy and labels. */
+.top-nav a{font-size:13px}
+.staff-link{font-size:12px}
+.hero-bottom{font-size:9px}
+.ticker{font-size:11px}
+.ticker strong{font-size:11px}
+.card-label{font-size:9px}
+.server-state{font-size:21px}
+.status-card p{font-size:11px}
+.status-foot{font-size:8px}
+.demo-tag{font-size:8px}
+.progress-head span{font-size:10px}
+.inline-arrow{font-size:10px}
+.section-heading p{font-size:12px}
+.as-of{font-size:9px}
+.filter-button,.filter-menu button{font-size:11px}
+.category{font-size:9px}
+.roadmap-status{font-size:8px}
+.roadmap-card p{font-size:11px}
+.roadmap-meter strong{font-size:10px}
+.roadmap-note p{font-size:10px}
+.log-time{font-size:9px}
+.log-content .log-category{font-size:8px}
+.log-content h3{font-size:15px}
+.log-content p{font-size:10px}
+.log-pill{font-size:8px}
+.announcement-panel .eyebrow{font-size:9px}
+.notice-date span{font-size:9px}
+.notice-tag,.notice-signoff{font-size:8px}
+.announcement-panel p{font-size:10px}
+.button-outline{font-size:10px}
+.journal-meta{font-size:9px}
+.journal-card h3{font-size:18px}
+.journal-card p{font-size:10px}
+.journal-card a{font-size:10px}
+.staff-note .eyebrow{font-size:8px}
+.staff-note h2{font-size:21px}
+.staff-note p{font-size:10px}
+.staff-note .button{font-size:10px}
+.footer-brand .brand-copy strong{font-size:10px}
+.footer-brand .brand-copy small{font-size:8px}
+.footer>span,.footer>a:last-child{font-size:9px}
+.preview-banner{font-size:10px}
+.article-dialog p{font-size:16px}
+@media(max-width:680px){
+  .top-nav a{font-size:11px}
+  .staff-link{font-size:10px}
+  .hero-bottom{font-size:7px}
+  .ticker strong{font-size:9px}
+  .preview-banner{font-size:9px}
+  .footer>span,.footer>a:last-child{font-size:8px}
+}
