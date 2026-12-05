@@ -22,10 +22,12 @@ const sampleJournal = [
   {entry_date:"2026-11-18",category:"DEVELOPMENT",title:"Building a county one system at a time",body:"A look at the practical work behind the world: interconnected tools, deliberate pacing, and room for player stories.",is_published:true}
 ];
 const labels={"in-progress":"IN PROGRESS",planned:"PLANNED",complete:"COMPLETE"};
+const issueStatusLabels={reported:"REPORTED",investigating:"INVESTIGATING",identified:"IDENTIFIED",in_progress:"IN PROGRESS",monitoring:"MONITORING",resolved:"RESOLVED"};
 const roadmapGrid=document.querySelector("#roadmap-grid");
 const fieldLog=document.querySelector("#daily-log");
 const journalGrid=document.querySelector("#journal-grid");
 const banner=document.querySelector(".preview-banner");
+const knownIssuesList=document.querySelector("#known-issues-list");
 const articleDialog=document.querySelector("#article-dialog");
 const dialogMeta=document.querySelector("#article-dialog-meta");
 const dialogTitle=document.querySelector("#article-dialog-title");
@@ -53,6 +55,29 @@ function renderFieldNotes(items){
 function renderJournal(items){
   journalItems=items;
   journalGrid.innerHTML=items.map((post,index)=>`<article class="journal-card"><span class="journal-meta">${escapeHTML(formatJournalDate(post.entry_date,post.category))}</span><h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.body)}</p><a href="#journal" data-journal-index="${index}">Read entry <span aria-hidden="true">?</span></a></article>`).join("");
+}
+function renderKnownIssues(items,unavailable=false){
+  const summary=document.querySelector("#known-issue-summary");
+  if(unavailable){
+    summary.textContent="ISSUE BOARD OFFLINE";
+    knownIssuesList.innerHTML='<p class="known-issues-empty">The issue board is temporarily unavailable.</p>';
+    return;
+  }
+  const open=items.filter(item=>item.status!=="resolved").length;
+  const resolved=items.length-open;
+  summary.textContent=`${open} ACTIVE · ${resolved} RESOLVED`;
+  if(!items.length){
+    knownIssuesList.innerHTML='<p class="known-issues-empty">No known issues are published right now.</p>';
+    return;
+  }
+  knownIssuesList.innerHTML=items.map(item=>{
+    const status=issueStatusLabels[item.status]||String(item.status||"reported").replaceAll("-"," ").toUpperCase();
+    return `<article class="known-issue-card">
+      <div class="known-issue-card-top"><span class="known-issue-status ${escapeHTML(item.status)}">${escapeHTML(status)}</span><span class="known-issue-category">${escapeHTML(item.category||"GENERAL")}</span></div>
+      <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>
+      <div class="known-issue-foot"><span>Last updated</span><time>${escapeHTML(formatDate(item.updated_at||item.entry_date))}</time></div>
+    </article>`;
+  }).join("");
 }
 function applySettings(settings){
   if(!settings)return;
@@ -116,6 +141,16 @@ async function load(){
       banner.innerHTML=`<strong>CONTENT CONNECTION ISSUE</strong><span>${escapeHTML(error.message)} Showing preview entries for now.</span>`;
     }
   }
+  let knownIssues=[],knownIssuesUnavailable=false;
+  if(isSupabaseConfigured){
+    try{
+      knownIssues=await request("known_issues",{query:queryString({select:"*",is_published:"eq.true",order:"sort_order.asc,updated_at.desc"})})||[];
+    }catch(error){
+      console.warn("Known issues could not be loaded.",error);
+      knownIssuesUnavailable=true;
+    }
+  }
+  renderKnownIssues(knownIssues,knownIssuesUnavailable);
   roadmapItems=roadmap;
   renderRoadmap(roadmapItems);
   renderFieldNotes(notes);
