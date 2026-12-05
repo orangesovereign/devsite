@@ -37,6 +37,7 @@ create table if not exists public.roadmap_items (
   status text not null default 'planned' check (status in ('planned','in-progress','complete')),
   progress integer not null default 0 check (progress between 0 and 100),
   sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
