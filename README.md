@@ -26,6 +26,7 @@ Recommended next implementation step: replace the arrays in `app.js` with Supaba
 ## Where to edit the current sample
 
 - `app.js`: roadmap items, public reports, journal cards, and their sample content.
+-  `assets/`: generated bayou hero, county seal, wayfinder, and ledger emblems.
 - `index.html`: page structure and visible copy.
 - `styles.css`: layout, colors, typography, and responsive behavior.
 
