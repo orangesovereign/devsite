@@ -82,3 +82,5 @@ body{background:#14120f;color:var(--ink)}
 .footer>span{color:#b6a991}
 .brand-mark-image{filter:drop-shadow(0 1px 4px #0008)}
 @media(max-width:680px){.hero h1{font-size:48px}}
+.live-content-banner{background:#263026;border-color:#687552;color:#cfdbbd}.live-content-banner strong{color:#d5bb7c}
+

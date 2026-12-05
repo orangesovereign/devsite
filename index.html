@@ -24,7 +24,7 @@
         <a href="#field-notes">Field notes</a>
         <a href="#journal">Journal</a>
       </nav>
-      <a class="staff-link" href="#staff-note"><span class="staff-dot"></span> Staff access <span aria-hidden="true">?</span></a>
+      <a class="staff-link" href="admin.html"><span class="staff-dot"></span> Staff access <span aria-hidden="true">?</span></a>
     </header>
 
     <main id="top">
@@ -42,26 +42,26 @@
         <div class="hero-bottom"><span>DEV LEDGER / VOL. 01</span><span>SOFT LAUNCH � DECEMBER 2026</span></div>
       </section>
 
-      <div class="ticker" role="note"><img class="ticker-icon icon-art" src="assets/wayfinder.png" alt=""><strong>SOFT LAUNCH IS UNDERWAY</strong><span class="ticker-sep">/</span><span>Help us fill the world, find the rough edges, and make this place better together.</span><a href="#field-notes">What to expect <span aria-hidden="true"></span></a></div>
+      <div class="ticker" role="note"><img class="ticker-icon icon-art" src="assets/wayfinder.png" alt=""><strong id="ticker-title">SOFT LAUNCH IS UNDERWAY</strong><span class="ticker-sep">/</span><span id="ticker-message">Help us fill the world, find the rough edges, and make this place better together.</span><a href="#field-notes">What to expect <span aria-hidden="true"></span></a></div>
       <div class="preview-banner"><strong>PREVIEW BUILD</strong><span>Progress figures and posts are examples. Live staff publishing is not connected yet.</span></div>
 
       <section class="status-row" aria-label="Project status">
         <article class="status-card server-card">
           <div class="card-label"><span class="live-pulse"></span> SERVER STATUS</div>
-          <div class="server-state">Soft launch <span class="pill pill-amber">LIVE TESTING</span></div>
+          <div class="server-state"><span id="server-status">Soft launch</span> <span class="pill pill-amber" id="server-status-label">LIVE TESTING</span></div>
           <p>We're open for play while staff monitor stability and collect reports.</p>
-          <div class="status-foot"><span>Last updated</span><strong>DEC 04, 2026</strong></div>
+          <div class="status-foot"><span>Last updated</span><strong id="status-updated">DEC 04, 2026</strong></div>
         </article>
         <article class="status-card progress-card">
           <div class="card-label">OVERALL DEVELOPMENT <span class="demo-tag">SAMPLE</span></div>
-          <div class="progress-head"><strong>34<small>%</small></strong><span>Foundation laid<br>Work in motion</span></div>
+          <div class="progress-head"><strong><span id="overall-progress">34</span><small>%</small></strong><span>Foundation laid<br>Work in motion</span></div>
           <div class="progress-track"><span style="width:34%"></span></div>
-          <div class="status-foot"><span>Across active roadmap items</span><strong>12 / 35</strong></div>
+          <div class="status-foot"><span>Across active roadmap items</span><strong id="roadmap-count">12 / 35</strong></div>
         </article>
         <article class="status-card next-card">
           <div class="card-label">NEXT ON THE BENCH</div>
-          <div class="next-title"><span class="next-icon"><img class="icon-art" src="assets/wayfinder.png" alt=""></span><strong>Soft launch<br>stability pass</strong></div>
-          <p>Player reports, script checks, and the little things that only show up in a living world.</p>
+          <div class="next-title"><span class="next-icon"><img class="icon-art" src="assets/wayfinder.png" alt=""></span><strong id="next-item-title">Soft launch<br>stability pass</strong></div>
+          <p id="next-item-description">Player reports, script checks, and the little things that only show up in a living world.</p>
           <a href="#roadmap" class="inline-arrow">View active work <span aria-hidden="true"></span></a>
         </article>
       </section>
@@ -82,10 +82,10 @@
         </div>
         <aside class="announcement-panel">
           <div class="eyebrow"><span class="eyebrow-line"></span> NOTICE BOARD</div>
-          <div class="notice-date">04 <span>DEC<br>2026</span></div>
+          <div class="notice-date" id="announcement-date">04 <span>DEC<br>2026</span></div>
           <div class="notice-rule"></div>
           <div class="notice-tag">STAFF ANNOUNCEMENT</div>
-          <h3>The doors are open.<br>The work continues.</h3>
+          <h3 id="announcement-title">The doors are open.<br>The work continues.</h3>
           <p>We're in soft launch. Come help populate the world, play naturally, and tell us what breaks. A rough edge is useful information; a quiet bug report is a gift.</p>
           <a href="#journal" class="button button-outline">Read the full note <span aria-hidden="true"></span></a>
           <div class="notice-signoff">- THE SOVEREIGN COUNTY TEAM</div>
@@ -104,7 +104,8 @@
 
     <footer class="footer"><a class="brand footer-brand" href="#top"><img class="brand-mark-image" src="assets/county-seal.png" alt=""><span class="brand-copy"><strong>SOVEREIGN COUNTY</strong><small>ROLEPLAY � EST. 1896</small></span></a><span>Built for the world we're making together.</span><a href="#top">BACK TO TOP </a></footer>
   </div>
-  <script src="app.js"></script>
+  <script src="supabase-config.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
 
