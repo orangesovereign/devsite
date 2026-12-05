@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181716">
+  <meta name="description" content="Follow the work, fixes, and milestones shaping Sovereign County RP.">
+  <title>Development Ledger - Sovereign County RP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Sovereign County RP home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-copy"><strong>SOVEREIGN COUNTY</strong><small>ROLEPLAY � DEVELOPMENT LEDGER</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#field-notes">Field notes</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <a class="staff-link" href="#staff-note"><span class="staff-dot"></span> Staff access <span aria-hidden="true">?</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE COUNTY IS TAKING SHAPE</div>
+          <h1>Built with care.<br><em>Tested together.</em></h1>
+          <p class="hero-lede">A living record of what we're building, what we've fixed, and what still needs a few good eyes on it.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#roadmap">Explore the roadmap <span aria-hidden="true"></span></a>
+            <a class="text-link" href="#field-notes">Read the latest field notes <span aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="hero-stamp" aria-label="Sovereign County seal, founded 1896">
+          <div class="stamp-ring"><span class="stamp-top">SOVEREIGN COUNTY</span><span class="stamp-star">?</span><strong>1896</strong><span class="stamp-bottom">A WORLD IN THE MAKING</span></div>
+        </div>
+        <div class="hero-bottom"><span>DEV LEDGER / VOL. 01</span><span>SOFT LAUNCH � DECEMBER 2026</span></div>
+      </section>
+
+      <div class="ticker" role="note"><span class="ticker-icon">?</span><strong>SOFT LAUNCH IS UNDERWAY</strong><span class="ticker-sep">/</span><span>Help us fill the world, find the rough edges, and make this place better together.</span><a href="#field-notes">What to expect <span aria-hidden="true"></span></a></div>
+      <div class="preview-banner"><strong>PREVIEW BUILD</strong><span>Progress figures and posts are examples. Live staff publishing is not connected yet.</span></div>
+
+      <section class="status-row" aria-label="Project status">
+        <article class="status-card server-card">
+          <div class="card-label"><span class="live-pulse"></span> SERVER STATUS</div>
+          <div class="server-state">Soft launch <span class="pill pill-amber">LIVE TESTING</span></div>
+          <p>We're open for play while staff monitor stability and collect reports.</p>
+          <div class="status-foot"><span>Last updated</span><strong>DEC 04, 2026</strong></div>
+        </article>
+        <article class="status-card progress-card">
+          <div class="card-label">OVERALL DEVELOPMENT <span class="demo-tag">SAMPLE</span></div>
+          <div class="progress-head"><strong>34<small>%</small></strong><span>Foundation laid<br>Work in motion</span></div>
+          <div class="progress-track"><span style="width:34%"></span></div>
+          <div class="status-foot"><span>Across active roadmap items</span><strong>12 / 35</strong></div>
+        </article>
+        <article class="status-card next-card">
+          <div class="card-label">NEXT ON THE BENCH</div>
+          <div class="next-title"><span class="next-icon">?</span><strong>Soft launch<br>stability pass</strong></div>
+          <p>Player reports, script checks, and the little things that only show up in a living world.</p>
+          <a href="#roadmap" class="inline-arrow">View active work <span aria-hidden="true"></span></a>
+        </article>
+      </section>
+
+      <section class="content-section roadmap-section" id="roadmap">
+        <div class="section-heading">
+          <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THE WORK AHEAD</div><h2>Development <em>roadmap</em></h2><p>Big pieces, small fixes, and everything between. Progress changes as work moves forward.</p></div>
+          <div class="roadmap-tools"><span class="as-of">UPDATED DEC 04, 2026</span><button class="filter-button" id="roadmap-filter" type="button" aria-expanded="false">All work <span aria-hidden="true">?</span></button><div class="filter-menu" id="filter-menu" hidden><button data-filter="all">All work</button><button data-filter="in-progress">In progress</button><button data-filter="planned">Planned</button><button data-filter="complete">Complete</button></div></div>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid" aria-live="polite"></div>
+        <div class="roadmap-note"><span>?</span><p><strong>Roadmap note</strong> Priorities can shift when the county tells us something needs attention. Items marked "planned" don't have a promised delivery date.</p></div>
+      </section>
+
+      <section class="split-section" id="field-notes">
+        <div class="field-notes-panel">
+          <div class="section-heading compact-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> FROM THE WORKSHOP</div><h2>Field <em>notes</em></h2><p>The day-to-day changes that keep the county moving.</p></div><a class="text-link dark-link" href="#daily-log">All updates <span aria-hidden="true"></span></a></div>
+          <div class="log-list" id="daily-log"></div>
+        </div>
+        <aside class="announcement-panel">
+          <div class="eyebrow"><span class="eyebrow-line"></span> NOTICE BOARD</div>
+          <div class="notice-date">04 <span>DEC<br>2026</span></div>
+          <div class="notice-rule"></div>
+          <div class="notice-tag">STAFF ANNOUNCEMENT</div>
+          <h3>The doors are open.<br>The work continues.</h3>
+          <p>We're in soft launch. Come help populate the world, play naturally, and tell us what breaks. A rough edge is useful information; a quiet bug report is a gift.</p>
+          <a href="#journal" class="button button-outline">Read the full note <span aria-hidden="true"></span></a>
+          <div class="notice-signoff">- THE SOVEREIGN COUNTY TEAM</div>
+        </aside>
+      </section>
+
+      <section class="journal-section" id="journal">
+        <div class="section-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THE COUNTY JOURNAL</div><h2>Notes from <em>the people building it</em></h2></div><a class="text-link dark-link" href="#journal">Visit the journal <span aria-hidden="true"></span></a></div>
+        <div class="journal-grid" id="journal-grid"></div>
+      </section>
+
+      <section class="staff-note" id="staff-note">
+        <div class="staff-note-icon">?</div><div><div class="eyebrow"><span class="eyebrow-line"></span> STAFF WORKSPACE</div><h2>Keep the ledger honest.</h2><p>Roadmap progress, announcements, daily reports, and journal posts are sample content in this first pass. Connect the planned Supabase backend to give staff secure sign-in and publishing permissions.</p></div><a class="button button-light" href="README.md">Setup notes <span aria-hidden="true">?</span></a>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">SC</span><span class="brand-copy"><strong>SOVEREIGN COUNTY</strong><small>ROLEPLAY � EST. 1896</small></span></a><span>Built for the world we're making together.</span><a href="#top">BACK TO TOP </a></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
