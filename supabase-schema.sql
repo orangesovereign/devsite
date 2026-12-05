@@ -40,6 +40,8 @@ create table if not exists public.roadmap_items (
   updated_at timestamptz not null default now()
 );
 
+alter table public.roadmap_items add column if not exists created_at timestamptz not null default now();
+
 create table if not exists public.field_notes (
   id uuid primary key default gen_random_uuid(),
   entry_date date not null default current_date,
