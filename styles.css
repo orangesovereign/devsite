@@ -140,3 +140,10 @@ body{background:#14120f;color:var(--ink)}
   .preview-banner{font-size:9px}
   .footer>span,.footer>a:last-child{font-size:8px}
 }
+
+/* Second readability pass: one more small step up for supporting text. */
+.top-nav a,.staff-link,.ticker,.ticker strong,.status-card p,.progress-head span,.inline-arrow,.section-heading p,.filter-button,.filter-menu button,.roadmap-card p,.roadmap-note p,.log-content p,.announcement-panel p,.button-outline,.journal-card p,.journal-card a,.staff-note p,.staff-note .button,.preview-banner,.article-dialog p{font-size:calc(1em + 1px)}
+.card-label,.status-foot,.demo-tag,.as-of,.category,.roadmap-status,.roadmap-meter strong,.log-time,.log-content .log-category,.log-pill,.announcement-panel .eyebrow,.notice-date span,.notice-tag,.notice-signoff,.journal-meta,.staff-note .eyebrow,.footer>span,.footer>a:last-child{font-size:calc(1em + 1px)}
+@media(max-width:680px){
+  .top-nav a,.staff-link,.ticker strong,.preview-banner,.footer>span,.footer>a:last-child{font-size:calc(1em + 1px)}
+}
