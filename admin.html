@@ -1,5 +1,37 @@
-Get-Content: 
-Line |
-  15 |  Get-Content -Raw -LiteralPath 'admin.html'
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | Cannot find path 'admin.html' because it does not exist.
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <title>Staff Ledger - Sovereign County RP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Roboto+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-top"><a href="index.html" class="back-link"> Public ledger</a><div class="admin-brand"><img src="assets/county-seal.png" alt=""><span>SOVEREIGN COUNTY <small>STAFF LEDGER</small></span></div><button id="sign-out" class="quiet-button" hidden>Sign out</button></header>
+  <main class="admin-wrap">
+    <section id="setup-warning" class="notice" hidden></section>
+    <section id="login-view" class="login-card">
+      <p class="eyebrow">AUTHORIZED PERSONNEL</p><h1>Enter the ledger.</h1><p class="intro">Sign in with the staff account issued to you by the county owner.</p>
+      <form id="login-form"><label>Email address<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">Sign in <span>?</span></button></form>
+      <button class="text-button" id="forgot-password" type="button">Forgot your password?</button><p id="login-message" class="message" aria-live="polite"></p>
+    </section>
+    <section id="workbench" hidden>
+      <div class="welcome-row"><div><p class="eyebrow">STAFF WORKSPACE</p><h1 id="welcome-title">County ledger</h1><p class="intro">Changes publish to the public development page as soon as you save.</p></div><span id="role-badge" class="role-badge"></span></div>
+      <nav id="admin-tabs" class="tabs" aria-label="Publishing sections"></nav>
+      <div id="workspace-message" class="message" aria-live="polite"></div>
+      <section id="settings-panel" class="editor-panel" hidden></section>
+      <section id="roadmap-panel" class="editor-panel" hidden></section>
+      <section id="field-notes-panel" class="editor-panel" hidden></section>
+      <section id="journal-panel" class="editor-panel" hidden></section>
+      <section id="staff-panel" class="editor-panel" hidden></section>
+    </section>
+  </main>
+  <script src="supabase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
+
